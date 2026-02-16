@@ -1,0 +1,970 @@
+<!DOCTYPE html>
+<html lang="es" class="hacker-theme">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=5.0">
+    <title>📜 Certificados | Luigi Viacaba</title>
+    
+    <meta name="description" content="Colección completa de certificados y cursos obtenidos por Luigi Viacaba">
+    <meta name="keywords" content="Certificados, Cursos, Java, Python, Cisco, Oracle, SENATI">
+    
+    <!-- Fuentes y CSS -->
+    <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@300;400;500;600;700;800&family=Inter:wght@300;400;500;600;700;800&family=Orbitron:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="stylesheet" href="style.css">
+    
+    <style>
+        .certificates-page {
+            padding-top: 100px;
+            min-height: 100vh;
+        }
+        
+        .certificates-stats {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+            gap: 15px;
+            margin: 30px 0 40px;
+            padding: 0 10px;
+        }
+        
+        @media (min-width: 768px) {
+            .certificates-stats {
+                grid-template-columns: repeat(4, 1fr);
+                gap: 20px;
+                margin: 40px 0 60px;
+            }
+        }
+        
+        .stat-box {
+            background: var(--bg-card);
+            border: 1px solid var(--border);
+            border-radius: var(--radius-md);
+            padding: 20px 15px;
+            text-align: center;
+            transition: var(--transition-normal);
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            min-height: 120px;
+        }
+        
+        .stat-box:hover {
+            border-color: var(--primary);
+            transform: translateY(-5px);
+            box-shadow: var(--shadow-glow);
+        }
+        
+        .stat-number {
+            font-family: var(--font-heading);
+            font-size: 2rem;
+            color: var(--primary);
+            margin-bottom: 8px;
+            text-shadow: var(--glow);
+            line-height: 1;
+        }
+        
+        @media (min-width: 768px) {
+            .stat-number {
+                font-size: 2.5rem;
+            }
+        }
+        
+        .stat-label {
+            font-family: var(--font-mono);
+            font-size: 0.8rem;
+            color: var(--text-secondary);
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            line-height: 1.3;
+        }
+        
+        @media (min-width: 768px) {
+            .stat-label {
+                font-size: 0.9rem;
+            }
+        }
+        
+        .certificate-modal {
+            display: none;
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(0, 0, 0, 0.95);
+            z-index: 10000;
+            padding: 20px;
+            overflow-y: auto;
+            backdrop-filter: blur(20px);
+        }
+        
+        .certificate-modal.active {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            animation: modalFadeIn 0.3s ease;
+        }
+        
+        .certificate-viewer {
+            max-width: 90%;
+            max-height: 90vh;
+            background: var(--bg-card);
+            border: 2px solid var(--primary);
+            border-radius: var(--radius-lg);
+            overflow: hidden;
+            animation: modalSlideIn 0.5s ease;
+            width: 100%;
+            position: relative;
+        }
+        
+        @media (min-width: 768px) {
+            .certificate-viewer {
+                max-width: 800px;
+            }
+        }
+        
+        @keyframes modalFadeIn {
+            from { opacity: 0; }
+            to { opacity: 1; }
+        }
+        
+        @keyframes modalSlideIn {
+            from { transform: translateY(-50px); opacity: 0; }
+            to { transform: translateY(0); opacity: 1; }
+        }
+        
+        .back-button {
+            display: inline-flex;
+            align-items: center;
+            gap: 10px;
+            padding: 10px 20px;
+            background: rgba(0, 255, 157, 0.1);
+            border: 1px solid var(--border);
+            border-radius: var(--radius-sm);
+            color: var(--primary);
+            text-decoration: none;
+            font-family: var(--font-mono);
+            font-size: 0.9rem;
+            transition: var(--transition-normal);
+            min-height: 44px;
+            margin-left: auto;
+        }
+        
+        .back-button:hover {
+            background: rgba(0, 255, 157, 0.2);
+            transform: translateX(-5px);
+        }
+        
+        @media (max-width: 768px) {
+            .back-button {
+                padding: 8px 15px;
+                font-size: 0.85rem;
+                position: absolute;
+                top: 80px;
+                right: 20px;
+            }
+        }
+        
+        /* Filtros */
+        .certificates-filters {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 10px;
+            margin: 20px 0 30px;
+            justify-content: center;
+            padding: 0 10px;
+        }
+        
+        .cert-filter-btn {
+            padding: 10px 20px;
+            background: rgba(0, 255, 157, 0.1);
+            border: 1px solid var(--border);
+            border-radius: var(--radius-sm);
+            color: var(--text-secondary);
+            font-family: var(--font-mono);
+            font-size: 0.85rem;
+            cursor: pointer;
+            transition: var(--transition-normal);
+            white-space: nowrap;
+            min-height: 40px;
+        }
+        
+        .cert-filter-btn:hover,
+        .cert-filter-btn.active {
+            background: rgba(0, 255, 157, 0.2);
+            color: var(--primary);
+            border-color: var(--primary);
+            transform: translateY(-2px);
+        }
+        
+        @media (max-width: 480px) {
+            .certificates-filters {
+                gap: 8px;
+            }
+            
+            .cert-filter-btn {
+                padding: 8px 15px;
+                font-size: 0.8rem;
+                flex: 1;
+                min-width: 140px;
+                text-align: center;
+            }
+        }
+        
+        /* Estilos para el modal */
+        .modal-certificate-image {
+            width: 100%;
+            height: auto;
+            max-height: 400px;
+            object-fit: contain;
+            border-radius: var(--radius-md);
+            margin-bottom: 20px;
+            border: 2px solid var(--accent);
+            background: white;
+            padding: 10px;
+        }
+        
+        @media (max-width: 768px) {
+            .modal-certificate-image {
+                max-height: 300px;
+            }
+        }
+        
+        .certificate-details-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 15px;
+            margin-top: 25px;
+        }
+        
+        .detail-box {
+            background: rgba(0, 0, 0, 0.3);
+            padding: 15px;
+            border-radius: 8px;
+            border: 1px solid var(--border);
+            text-align: center;
+        }
+        
+        .detail-label {
+            color: var(--text-secondary);
+            margin-bottom: 5px;
+            font-size: 0.9rem;
+            font-family: var(--font-mono);
+        }
+        
+        .detail-value {
+            color: var(--text-primary);
+            font-size: 1rem;
+            font-weight: 600;
+        }
+        
+        /* Loading indicator */
+        #certificatesLoading {
+            text-align: center;
+            padding: 40px;
+            color: var(--text-secondary);
+        }
+        
+        #certificatesLoading i {
+            margin-bottom: 15px;
+            font-size: 2rem;
+        }
+    </style>
+</head>
+<body>
+    <!-- Navigation -->
+    <nav class="hacker-nav">
+        <div class="nav-container">
+            <div class="nav-logo">
+                <div class="logo-pixel">C</div>
+                <div class="logo-text">
+                    <span class="logo-name">CERTIFICADOS</span>
+                    <span class="logo-tag">_COLECCIÓN</span>
+                </div>
+            </div>
+            
+            <a href="index.html" class="back-button">
+                <i class="fas fa-arrow-left"></i>
+                <span class="back-text">VOLVER</span>
+            </a>
+            
+            <button class="nav-toggle" id="navToggle" aria-label="Toggle navigation">
+                <span class="toggle-line"></span>
+                <span class="toggle-line"></span>
+                <span class="toggle-line"></span>
+            </button>
+        </div>
+    </nav>
+
+    <!-- Main Content -->
+    <main class="certificates-page">
+        <section class="hero-section" style="min-height: auto; padding: 40px 20px;">
+            <div class="section-container">
+                <div class="section-header">
+                    <div class="header-label">
+                        <span class="label-number">15+</span>
+                        <span class="label-text">CERTIFICACIONES</span>
+                    </div>
+                    <h2 class="section-title">FORMACIÓN_COMPROBADA</h2>
+                    <p class="section-subtitle">Todos mis certificados profesionales en desarrollo de software</p>
+                </div>
+                
+                <!-- Stats -->
+                <div class="certificates-stats">
+                    <div class="stat-box">
+                        <div class="stat-number">12+</div>
+                        <div class="stat-label">CERTIFICADOS</div>
+                    </div>
+                    <div class="stat-box">
+                        <div class="stat-number">8</div>
+                        <div class="stat-label">INSTITUCIONES</div>
+                    </div>
+                    <div class="stat-box">
+                        <div class="stat-number">500+</div>
+                        <div class="stat-label">HORAS CURSO</div>
+                    </div>
+                    <div class="stat-box">
+                        <div class="stat-number">100%</div>
+                        <div class="stat-label">APROBADOS</div>
+                    </div>
+                </div>
+                
+                <!-- Filtros -->
+                <div class="certificates-filters">
+                    <button class="cert-filter-btn active" data-filter="all">TODOS</button>
+                    <button class="cert-filter-btn" data-filter="programming">PROGRAMACIÓN</button>
+                    <button class="cert-filter-btn" data-filter="security">SEGURIDAD</button>
+                    <button class="cert-filter-btn" data-filter="networking">NETWORKING</button>
+                    <button class="cert-filter-btn" data-filter="business">NEGOCIOS</button>
+                    <button class="cert-filter-btn" data-filter="language">IDIOMAS</button>
+                </div>
+                
+                <!-- Certificates Grid -->
+                <div class="certificates-grid" id="certificatesGrid">
+                    <!-- Los certificados se cargan dinámicamente -->
+                </div>
+                
+                <!-- Loading indicator -->
+                <div id="certificatesLoading" style="text-align: center; padding: 40px; color: var(--text-secondary);">
+                    <i class="fas fa-spinner fa-spin fa-2x" style="margin-bottom: 15px;"></i>
+                    <p>Cargando certificados...</p>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <!-- Modal -->
+    <div class="certificate-modal" id="certificateModal">
+        <div class="certificate-viewer" id="certificateViewer">
+            <!-- Contenido dinámico -->
+        </div>
+    </div>
+
+    <!-- Footer -->
+    <footer class="hacker-footer">
+        <div class="footer-container">
+            <div class="footer-bottom">
+                <div class="footer-copyright">
+                    <p>© 2025 Luigi Viacaba • Colección de Certificados</p>
+                </div>
+                <div class="footer-actions">
+                    <button class="btn-scroll" id="scrollTop">
+                        <i class="fas fa-arrow-up"></i>
+                    </button>
+                </div>
+            </div>
+        </div>
+    </footer>
+
+    <script>
+        // Datos de certificados
+        const certificatesData = [
+            {
+                id: 1,
+                title: "Java Fundamentals",
+                institution: "Oracle Academy",
+                date: "Enero 2024",
+                description: "Fundamentos de programación en Java incluyendo Programación Orientada a Objetos, estructuras de datos y desarrollo de aplicaciones empresariales. Curso completo con prácticas y proyectos reales.",
+                category: ["programming"],
+                hours: 40,
+                verified: true,
+                skills: ["Java", "OOP", "Data Structures", "Algorithms", "Debugging"],
+                icon: "fab fa-java",
+                image: "assets/images/certificados/Java.png",
+                credentialId: "JAVA-2024-001",
+                level: "Fundamental"
+            },
+            {
+                id: 2,
+                title: "PCAP: Programming Essentials in Python",
+                institution: "Cisco Networking Academy",
+                date: "Julio 2023",
+                description: "Programación esencial en Python, incluyendo fundamentos, POO, estructuras de datos y desarrollo de aplicaciones prácticas para automatización. Certificación reconocida internacionalmente.",
+                category: ["programming"],
+                hours: 70,
+                verified: true,
+                skills: ["Python", "Automation", "Scripting", "OOP", "Data Analysis"],
+                icon: "fab fa-python",
+                image: "assets/images/certificados/PCAP.png",
+                credentialId: "PCAP-2023-045",
+                level: "Intermedio"
+            },
+            {
+                id: 3,
+                title: "Introducción a la Seguridad Cibernética",
+                institution: "Cisco Networking Academy",
+                date: "Mayo 2023",
+                description: "Fundamentos de ciberseguridad, protección contra ataques informáticos, seguridad en redes y mejores prácticas para desarrollo seguro. Enfoque en amenazas modernas y contramedidas.",
+                category: ["security"],
+                hours: 30,
+                verified: true,
+                skills: ["Cybersecurity", "Networking", "Security", "Encryption", "Firewalls"],
+                icon: "fas fa-shield-alt",
+                image: "assets/images/certificados/Seguridad Cibernetica.png",
+                credentialId: "CS-2023-028",
+                level: "Fundamental"
+            },
+            {
+                id: 4,
+                title: "Networking Essentials",
+                institution: "Cisco Networking Academy",
+                date: "Julio 2023",
+                description: "Fundamentos de redes de computadoras, protocolos, configuración de dispositivos y troubleshooting básico de redes. Incluye prácticas con equipos virtuales.",
+                category: ["networking"],
+                hours: 70,
+                verified: true,
+                skills: ["Networking", "TCP/IP", "Routing", "Switching", "Troubleshooting"],
+                icon: "fas fa-network-wired",
+                image: "assets/images/certificados/Networking Essentials.png",
+                credentialId: "NET-2023-019",
+                level: "Intermedio"
+            },
+            {
+                id: 5,
+                title: "Introducción a IoT",
+                institution: "Cisco Networking Academy",
+                date: "Abril 2023",
+                description: "Conceptos fundamentales de Internet de las Cosas, arquitecturas IoT, protocolos de comunicación y casos de uso prácticos. Incluye proyectos con sensores y actuadores.",
+                category: ["networking"],
+                hours: 20,
+                verified: true,
+                skills: ["IoT", "Embedded Systems", "Networking", "Sensors", "Protocols"],
+                icon: "fas fa-satellite-dish",
+                image: "assets/images/certificados/Introduccion a la IoT.png",
+                credentialId: "IoT-2023-012",
+                level: "Fundamental"
+            },
+            {
+                id: 6,
+                title: "Gestión de Procesos con SAP",
+                institution: "SENATI",
+                date: "Agosto 2024",
+                description: "Formación en el uso del sistema SAP para gestión empresarial, módulos principales y mejores prácticas. Enfoque en procesos de negocio y optimización.",
+                category: ["business"],
+                hours: 30,
+                verified: true,
+                skills: ["SAP", "ERP", "Business Processes", "Optimization", "Management"],
+                icon: "fas fa-chart-line",
+                image: "assets/images/certificados/SAP.png",
+                credentialId: "SAP-2024-007",
+                level: "Fundamental"
+            },
+            {
+                id: 7,
+                title: "Analizando Datos",
+                institution: "SENATI",
+                date: "Octubre 2025",
+                description: "Técnicas de análisis de datos, herramientas de visualización y toma de decisiones basada en datos. Incluye Power BI, Excel avanzado y estadística aplicada.",
+                category: ["business"],
+                hours: 10,
+                verified: true,
+                skills: ["Data Analysis", "Excel", "Visualization", "Power BI", "Statistics"],
+                icon: "fas fa-chart-bar",
+                image: "assets/images/certificados/Analisis Power BI.png",
+                credentialId: "DATA-2025-003",
+                level: "Fundamental"
+            },
+            {
+                id: 8,
+                title: "Inglés Internacional",
+                institution: "Centro Cultural Idiomas",
+                date: "Diciembre 2025",
+                description: "Formación en inglés a nivel avanzado con enfoque en comunicación técnica y empresarial. Certificación de competencia en lectura, escritura y conversación.",
+                category: ["language"],
+                hours: 200,
+                verified: true,
+                skills: ["English", "Communication", "Technical Writing", "Business English", "Translation"],
+                icon: "fas fa-language",
+                image: "assets/images/certificados/Ingles.png",
+                credentialId: "ENG-2025-015",
+                level: "Avanzado"
+            },
+            {
+                id: 9,
+                title: "Entrepreneurship",
+                institution: "Cisco Networking Academy",
+                date: "Abril 2023",
+                description: "Fundamentos de emprendimiento, modelos de negocio, planificación estratégica y desarrollo de startups. Enfoque práctico con estudios de caso reales.",
+                category: ["business"],
+                hours: 15,
+                verified: true,
+                skills: ["Entrepreneurship", "Business", "Startups", "Planning", "Strategy"],
+                icon: "fas fa-lightbulb",
+                image: "assets/images/certificados/Entrepreneurship.png",
+                credentialId: "ENT-2023-009",
+                level: "Fundamental"
+            },
+            {
+                id: 10,
+                title: "Get Connected",
+                institution: "Cisco Networking Academy",
+                date: "Marzo 2023",
+                description: "Introducción a las tecnologías de la información, hardware, software y conceptos básicos de computación. Primer paso en la carrera tecnológica.",
+                category: ["programming"],
+                hours: 20,
+                verified: true,
+                skills: ["IT Fundamentals", "Hardware", "Software", "Operating Systems", "Troubleshooting"],
+                icon: "fas fa-laptop",
+                image: "assets/images/certificados/Get Connected.png",
+                credentialId: "ITF-2023-001",
+                level: "Básico"
+            },
+            {
+                id: 11,
+                title: "Competencias para la Empleabilidad",
+                institution: "CERTUS",
+                date: "Julio 2023",
+                description: "Desarrollo de habilidades blandas, comunicación efectiva, trabajo en equipo y preparación para el mundo laboral. Enfoque en competencias profesionales.",
+                category: ["business"],
+                hours: 109,
+                verified: true,
+                skills: ["Soft Skills", "Communication", "Teamwork", "Leadership", "Professional Development"],
+                icon: "fas fa-users",
+                image: "assets/images/certificados/Logistica.png",
+                credentialId: "SOFT-2023-022",
+                level: "Intermedio"
+            },
+            {
+                id: 12,
+                title: "Practicante RPA Developer",
+                institution: "SEMPITERNO",
+                date: "Febrero 2025",
+                description: "Formación intensiva en desarrollo RPA con Python, automatización de procesos y desarrollo de bots empresariales. Prácticas con herramientas profesionales.",
+                category: ["programming"],
+                hours: 300,
+                verified: true,
+                skills: ["RPA", "Python", "Automation", "Bots", "Process Optimization"],
+                icon: "fas fa-robot",
+                image: "assets/images/certificados/Sempiterno.png",
+                credentialId: "RPA-2025-008",
+                level: "Avanzado"
+            }
+        ];
+
+        // Inicializar
+        document.addEventListener('DOMContentLoaded', () => {
+            renderCertificates();
+            setupFilters();
+            setupModals();
+            setupNavigation();
+            setupScrollTop();
+            hideLoading();
+        });
+
+        // Renderizar certificados
+        function renderCertificates(filter = 'all') {
+            const grid = document.getElementById('certificatesGrid');
+            const loadingIndicator = document.getElementById('certificatesLoading');
+            
+            if (!grid) return;
+
+            // Mostrar loading
+            if (loadingIndicator) {
+                loadingIndicator.style.display = 'block';
+            }
+            
+            // Filtrar certificados
+            const filteredCerts = filter === 'all' 
+                ? certificatesData 
+                : certificatesData.filter(cert => cert.category.includes(filter));
+
+            // Simular delay para mostrar loading
+            setTimeout(() => {
+                grid.innerHTML = filteredCerts.map(cert => `
+                    <div class="certificate-card" data-id="${cert.id}" data-categories="${cert.category.join(',')}">
+                        <div class="certificate-image">
+                            <img src="${cert.image}" alt="${cert.title}" loading="lazy"
+                                 onerror="this.src='https://images.unsplash.com/photo-1589998059171-988d887df646?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&q=80'">
+                            ${cert.verified ? '<div class="project-badge" style="background: var(--primary);">VERIFICADO</div>' : ''}
+                        </div>
+                        <div class="certificate-content">
+                            <h3 class="certificate-title">${cert.title}</h3>
+                            <p class="certificate-desc">${cert.description.substring(0, 100)}...</p>
+                            <div class="certificate-tech">
+                                ${cert.skills.slice(0, 3).map(skill => `<span>${skill}</span>`).join('')}
+                                ${cert.skills.length > 3 ? '<span>+ más</span>' : ''}
+                            </div>
+                            <div class="certificate-actions">
+                                <button class="btn-small view-certificate" data-id="${cert.id}">
+                                    <i class="fas fa-certificate"></i>
+                                    <span>VER CERTIFICADO</span>
+                                </button>
+                            </div>
+                        </div>
+                    </div>
+                `).join('');
+
+                // Ocultar loading
+                if (loadingIndicator) {
+                    loadingIndicator.style.display = 'none';
+                }
+
+                // Re-attach event listeners
+                document.querySelectorAll('.view-certificate').forEach(btn => {
+                    btn.addEventListener('click', (e) => {
+                        e.preventDefault();
+                        showCertificateDetails(btn.dataset.id);
+                    });
+                });
+
+                // Animar entrada de tarjetas
+                animateCertCards();
+            }, 300);
+        }
+
+        // Animar entrada de tarjetas
+        function animateCertCards() {
+            const cards = document.querySelectorAll('.certificate-card');
+            cards.forEach((card, index) => {
+                card.style.opacity = '0';
+                card.style.transform = 'translateY(20px)';
+                
+                setTimeout(() => {
+                    card.style.transition = 'opacity 0.5s ease, transform 0.5s ease';
+                    card.style.opacity = '1';
+                    card.style.transform = 'translateY(0)';
+                }, 100 * index);
+            });
+        }
+
+        // Configurar filtros
+        function setupFilters() {
+            const filterBtns = document.querySelectorAll('.cert-filter-btn');
+            
+            filterBtns.forEach(btn => {
+                btn.addEventListener('click', () => {
+                    // Remover activo de todos
+                    filterBtns.forEach(b => b.classList.remove('active'));
+                    
+                    // Agregar activo al clickeado
+                    btn.classList.add('active');
+                    
+                    // Filtrar certificados
+                    renderCertificates(btn.dataset.filter);
+                });
+            });
+        }
+
+        // Configurar modales
+        function setupModals() {
+            const modal = document.getElementById('certificateModal');
+            
+            if (!modal) return;
+            
+            // Cerrar modal al hacer click fuera
+            modal.addEventListener('click', (e) => {
+                if (e.target === modal) {
+                    closeModal();
+                }
+            });
+            
+            // Cerrar con Escape
+            document.addEventListener('keydown', (e) => {
+                if (e.key === 'Escape' && modal.classList.contains('active')) {
+                    closeModal();
+                }
+            });
+        }
+
+        // Mostrar detalles del certificado
+        function showCertificateDetails(certId) {
+            const cert = certificatesData.find(c => c.id == certId);
+            if (!cert) return;
+            
+            const modal = document.getElementById('certificateModal');
+            const viewer = document.getElementById('certificateViewer');
+            
+            if (!modal || !viewer) return;
+            
+            viewer.innerHTML = `
+                <button class="close-modal">&times;</button>
+                <div class="modal-header">
+                    <div style="display: flex; align-items: flex-start; gap: 15px; margin-bottom: 15px; flex-wrap: wrap;">
+                        <div style="width: 60px; height: 60px; background: rgba(0, 255, 157, 0.1); 
+                            border: 2px solid var(--primary); border-radius: 8px; display: flex; 
+                            align-items: center; justify-content: center; font-size: 1.8rem; color: var(--primary); flex-shrink: 0;">
+                            <i class="${cert.icon}"></i>
+                        </div>
+                        <div style="flex: 1; min-width: 200px;">
+                            <h2 style="color: var(--primary); margin-bottom: 5px; font-size: 1.5rem;">${cert.title}</h2>
+                            <p style="color: var(--text-secondary); font-size: 1rem; margin-bottom: 10px;">${cert.institution}</p>
+                            <div style="display: flex; gap: 8px; flex-wrap: wrap;">
+                                ${cert.category.map(cat => `
+                                    <span style="padding: 4px 10px; background: rgba(138, 43, 226, 0.1); 
+                                        border: 1px solid var(--secondary); border-radius: 4px; 
+                                        font-family: var(--font-mono); font-size: 0.8rem; color: var(--secondary);">
+                                        ${cat.toUpperCase()}
+                                    </span>
+                                `).join('')}
+                                <span style="padding: 4px 10px; background: rgba(0, 168, 255, 0.1); 
+                                    border: 1px solid var(--accent); border-radius: 4px; 
+                                    font-family: var(--font-mono); font-size: 0.8rem; color: var(--accent);">
+                                    ${cert.level.toUpperCase()}
+                                </span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="modal-body" style="padding: 25px;">
+                    <!-- IMAGEN DEL CERTIFICADO -->
+                    <div style="margin-bottom: 25px; text-align: center;">
+                        <img src="${cert.image}" 
+                            alt="${cert.title}" 
+                            class="modal-certificate-image"
+                            onerror="this.src='https://images.unsplash.com/photo-1589998059171-988d887df646?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&q=80'">
+                        <p style="color: var(--text-muted); font-size: 0.85rem; font-family: var(--font-mono); margin-top: 10px;">
+                            <i class="fas fa-expand-alt"></i> Haz clic en la imagen para ver en tamaño completo
+                        </p>
+                    </div>
+                    
+                    <h3 style="color: var(--text-primary); margin-bottom: 15px; font-size: 1.2rem; border-bottom: 2px solid var(--primary); padding-bottom: 8px;">📋 Descripción</h3>
+                    <p style="color: var(--text-secondary); line-height: 1.7; margin-bottom: 25px; font-size: 0.95rem;">${cert.description}</p>
+                    
+                    <h3 style="color: var(--text-primary); margin-bottom: 15px; font-size: 1.2rem; border-bottom: 2px solid var(--primary); padding-bottom: 8px;">🎯 Habilidades Desarrolladas</h3>
+                    <div style="display: flex; gap: 10px; flex-wrap: wrap; margin-bottom: 25px;">
+                        ${cert.skills.map(skill => `
+                            <span style="padding: 8px 16px; background: rgba(0, 255, 157, 0.1); 
+                                border: 1px solid var(--border); border-radius: 6px; 
+                                font-family: var(--font-mono); font-size: 0.85rem; color: var(--primary);">
+                                ${skill}
+                            </span>
+                        `).join('')}
+                    </div>
+                    
+                    <div class="certificate-details-grid">
+                        <div class="detail-box">
+                            <div class="detail-label">FECHA DE EMISIÓN</div>
+                            <div class="detail-value">${cert.date}</div>
+                        </div>
+                        
+                        <div class="detail-box">
+                            <div class="detail-label">DURACIÓN</div>
+                            <div class="detail-value">${cert.hours} horas</div>
+                        </div>
+                        
+                        <div class="detail-box">
+                            <div class="detail-label">NIVEL</div>
+                            <div class="detail-value" style="color: ${cert.level === 'Avanzado' ? 'var(--primary)' : cert.level === 'Intermedio' ? 'var(--accent)' : 'var(--text-primary)'};">${cert.level}</div>
+                        </div>
+                        
+                        <div class="detail-box">
+                            <div class="detail-label">ID CREDENCIAL</div>
+                            <div class="detail-value" style="font-family: var(--font-mono); font-size: 0.9rem;">${cert.credentialId}</div>
+                        </div>
+                        
+                        <div class="detail-box">
+                            <div class="detail-label">ESTADO</div>
+                            <div class="detail-value" style="color: var(--primary);">
+                                ${cert.verified ? '✅ VERIFICADO' : '⏳ PENDIENTE'}
+                            </div>
+                        </div>
+                        
+                        <div class="detail-box">
+                            <div class="detail-label">INSTITUCIÓN</div>
+                            <div class="detail-value">${cert.institution}</div>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="modal-footer">
+                    <div style="color: var(--text-muted); font-size: 0.9rem; display: flex; align-items: center; gap: 10px;">
+                        <i class="fas fa-info-circle"></i>
+                        <span>Certificado oficial y verificable</span>
+                    </div>
+                    
+                    <button class="btn-small outline back-to-grid">
+                        <i class="fas fa-arrow-left"></i>
+                        <span>VOLVER A CERTIFICADOS</span>
+                    </button>
+                </div>`;
+            
+            // Abrir modal
+            modal.classList.add('active');
+            document.body.style.overflow = 'hidden';
+            
+            // Configurar botón cerrar
+            viewer.querySelector('.close-modal').addEventListener('click', closeModal);
+            
+            // Configurar botón volver
+            viewer.querySelector('.back-to-grid').addEventListener('click', closeModal);
+            
+            // Configurar clic en imagen para ampliar
+            const certImage = viewer.querySelector('.modal-certificate-image');
+            if (certImage) {
+                certImage.addEventListener('click', function() {
+                    const img = new Image();
+                    img.src = this.src;
+                    img.style.maxWidth = '90vw';
+                    img.style.maxHeight = '90vh';
+                    img.style.objectFit = 'contain';
+                    
+                    const modal = document.createElement('div');
+                    modal.style.position = 'fixed';
+                    modal.style.top = '0';
+                    modal.style.left = '0';
+                    modal.style.width = '100%';
+                    modal.style.height = '100%';
+                    modal.style.background = 'rgba(0,0,0,0.95)';
+                    modal.style.display = 'flex';
+                    modal.style.alignItems = 'center';
+                    modal.style.justifyContent = 'center';
+                    modal.style.zIndex = '10001';
+                    modal.style.padding = '20px';
+                    
+                    modal.appendChild(img);
+                    document.body.appendChild(modal);
+                    
+                    modal.addEventListener('click', function() {
+                        document.body.removeChild(this);
+                    });
+                });
+            }
+        }
+
+        function closeModal() {
+            const modal = document.getElementById('certificateModal');
+            if (modal) {
+                modal.classList.remove('active');
+                document.body.style.overflow = 'auto';
+            }
+        }
+
+        // Configurar navegación móvil
+        function setupNavigation() {
+            const navToggle = document.getElementById('navToggle');
+            const navMenu = document.querySelector('.nav-menu');
+            
+            if (navToggle && navMenu) {
+                navToggle.addEventListener('click', (e) => {
+                    e.stopPropagation();
+                    navMenu.classList.toggle('active');
+                    navToggle.classList.toggle('active');
+                });
+                
+                // Cerrar menú al hacer click fuera
+                document.addEventListener('click', (e) => {
+                    if (!e.target.closest('.hacker-nav') && navMenu.classList.contains('active')) {
+                        navMenu.classList.remove('active');
+                        navToggle.classList.remove('active');
+                    }
+                });
+            }
+        }
+
+        // Configurar scroll to top
+        function setupScrollTop() {
+            const scrollTop = document.getElementById('scrollTop');
+            if (scrollTop) {
+                scrollTop.addEventListener('click', () => {
+                    window.scrollTo({ top: 0, behavior: 'smooth' });
+                });
+                
+                window.addEventListener('scroll', () => {
+                    if (window.scrollY > 500) {
+                        scrollTop.style.opacity = '1';
+                        scrollTop.style.visibility = 'visible';
+                    } else {
+                        scrollTop.style.opacity = '0';
+                        scrollTop.style.visibility = 'hidden';
+                    }
+                });
+            }
+        }
+
+        function hideLoading() {
+            const loadingIndicator = document.getElementById('certificatesLoading');
+            if (loadingIndicator) {
+                setTimeout(() => {
+                    loadingIndicator.style.display = 'none';
+                }, 500);
+            }
+        }
+
+        // Agregar animación CSS dinámica
+        const style = document.createElement('style');
+        style.textContent = `
+            #certificatesLoading {
+                transition: opacity 0.3s ease;
+            }
+            
+            .certificate-card {
+                opacity: 0;
+                transform: translateY(20px);
+            }
+            
+            @keyframes cardIn {
+                to {
+                    opacity: 1;
+                    transform: translateY(0);
+                }
+            }
+            
+            @media (max-width: 767px) {
+                .certificate-viewer {
+                    max-height: 85vh;
+                }
+                
+                .back-button .back-text {
+                    display: none;
+                }
+                
+                .back-button {
+                    padding: 10px;
+                    min-width: 44px;
+                }
+                
+                .modal-certificate-image {
+                    max-height: 250px;
+                }
+            }
+            
+            @media (max-width: 480px) {
+                .certificates-filters {
+                    justify-content: space-between;
+                }
+                
+                .cert-filter-btn {
+                    flex: 0 0 calc(50% - 5px);
+                }
+                
+                .certificate-viewer {
+                    max-height: 90vh;
+                }
+                
+                .certificate-details-grid {
+                    grid-template-columns: repeat(2, 1fr);
+                }
+            }
+            
+            @media (max-width: 360px) {
+                .certificate-details-grid {
+                    grid-template-columns: 1fr;
+                }
+            }
+        `;
+        document.head.appendChild(style);
+    </script>
+</body>
+</html>

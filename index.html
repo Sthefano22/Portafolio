@@ -1,0 +1,1160 @@
+<!DOCTYPE html>
+<html lang="es" class="hacker-theme">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=5.0">
+    <title>👨‍💻 Luigi Viacaba | Programador Junior & Desarrollador</title>
+    
+    <!-- Meta tags mejorados -->
+    <meta name="description" content="Programador Junior especializado en desarrollo de software, automatización RPA y soluciones web innovadoras. Experto en Java, C#, Python y PHP.">
+    <meta name="keywords" content="Programador Junior, Desarrollador de Software, Java, C#, Python, PHP, RPA, Desarrollo Web, Automatización">
+    <meta name="author" content="Luigi Viacaba">
+    <meta property="og:title" content="Luigi Viacaba - Programador Junior">
+    <meta property="og:description" content="Portafolio profesional de desarrollo de software y automatización">
+    <meta property="og:type" content="website">
+    
+    <!-- Preconnect para rendimiento -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    
+    <!-- Fuentes optimizadas -->
+    <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@300;400;500;600;700;800&family=Inter:wght@300;400;500;600;700;800&family=Orbitron:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    
+    <!-- CSS -->
+    <link rel="stylesheet" href="style.css">
+    
+    <!-- Favicon -->
+    <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><text y=%22.9em%22 font-size=%2290%22>👨‍💻</text></svg>">
+    
+    <!-- Preload crítico -->
+    <link rel="preload" href="script.js" as="script">
+    
+    <style>
+        /* Critical CSS inline - PRELOADER */
+        .preloader {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: #0a0a14;
+            z-index: 9999;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            transition: opacity 0.5s ease, visibility 0.5s ease;
+        }
+
+        .preloader.fade-out {
+            opacity: 0;
+            visibility: hidden;
+        }
+
+        .hacking-loader {
+            width: min(500px, 90vw);
+            padding: 40px;
+            background: rgba(10, 15, 25, 0.95);
+            border: 2px solid rgba(0, 255, 157, 0.3);
+            border-radius: 12px;
+            text-align: center;
+            box-shadow: 
+                0 0 40px rgba(0, 255, 157, 0.2),
+                inset 0 0 20px rgba(0, 255, 157, 0.1);
+            backdrop-filter: blur(10px);
+        }
+
+        .hacking-text {
+            font-family: 'JetBrains Mono', monospace;
+            font-size: clamp(1.2rem, 4vw, 1.5rem);
+            color: #00ff9d;
+            margin: 0 0 30px 0;
+            text-shadow: 0 0 15px #00ff9d;
+            letter-spacing: 4px;
+            text-transform: uppercase;
+            font-weight: 700;
+            animation: textGlitch 2s infinite;
+        }
+
+        @keyframes textGlitch {
+            0%, 100% { 
+                opacity: 1;
+                transform: translateX(0);
+            }
+            10%, 30%, 50%, 70%, 90% { 
+                opacity: 0.9;
+                transform: translateX(-2px);
+            }
+            20%, 40%, 60%, 80% { 
+                opacity: 1;
+                transform: translateX(2px);
+            }
+        }
+
+        .progress-bar {
+            width: 100%;
+            height: 6px;
+            background: rgba(255, 255, 255, 0.1);
+            border-radius: 3px;
+            overflow: hidden;
+            margin: 30px auto;
+            position: relative;
+            border: 1px solid rgba(0, 255, 157, 0.3);
+        }
+
+        .progress-bar::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(90deg, 
+                transparent, 
+                rgba(255, 255, 255, 0.3), 
+                transparent);
+            animation: shine 2s infinite;
+        }
+
+        @keyframes shine {
+            0% { transform: translateX(-100%); }
+            100% { transform: translateX(100%); }
+        }
+
+        .progress-fill {
+            height: 100%;
+            background: linear-gradient(90deg, #00a8ff, #00ff9d);
+            width: 0%;
+            transition: width 0.3s ease;
+            box-shadow: 0 0 20px #00ff9d;
+            position: relative;
+            z-index: 1;
+        }
+
+        /* Pixel loader backup */
+        .pixel-loader {
+            width: 80px;
+            height: 80px;
+            position: relative;
+            display: none;
+        }
+
+        .pixel {
+            width: 16px;
+            height: 16px;
+            background: #00ff9d;
+            position: absolute;
+            animation: pixelMove 1.5s infinite;
+        }
+
+        .pixel:nth-child(1) { top: 0; left: 0; animation-delay: 0s; }
+        .pixel:nth-child(2) { top: 0; right: 0; animation-delay: 0.2s; }
+        .pixel:nth-child(3) { bottom: 0; left: 0; animation-delay: 0.4s; }
+        .pixel:nth-child(4) { bottom: 0; right: 0; animation-delay: 0.6s; }
+
+        @keyframes pixelMove {
+            0%, 100% { transform: scale(1); opacity: 1; }
+            50% { transform: scale(0.5); opacity: 0.5; }
+        }
+
+        /* Hack Scanlines */
+        .hack-scanlines {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(
+                to bottom,
+                transparent 50%,
+                rgba(0, 255, 157, 0.03) 50%
+            );
+            background-size: 100% 4px;
+            z-index: 9998;
+            pointer-events: none;
+            animation: scanlines 8s linear infinite;
+        }
+
+        @keyframes scanlines {
+            0% { background-position: 0 0; }
+            100% { background-position: 0 8px; }
+        }
+
+        .pixel-grid {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background-image: 
+                linear-gradient(rgba(0, 255, 157, 0.03) 1px, transparent 1px),
+                linear-gradient(90deg, rgba(0, 255, 157, 0.03) 1px, transparent 1px);
+            background-size: 20px 20px;
+            z-index: 9997;
+            pointer-events: none;
+            opacity: 0.3;
+        }
+
+        .terminal-effect {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            z-index: 9996;
+            pointer-events: none;
+            background: linear-gradient(
+                180deg,
+                transparent 0%,
+                rgba(0, 255, 157, 0.02) 10%,
+                transparent 20%,
+                transparent 80%,
+                rgba(0, 255, 157, 0.02) 90%,
+                transparent 100%
+            );
+        }
+
+        /* Estilos críticos para renderizado temprano */
+        .hacker-nav {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            background: rgba(10, 10, 20, 0.95);
+            backdrop-filter: blur(20px);
+            border-bottom: 1px solid rgba(0, 255, 157, 0.3);
+            z-index: 1000;
+            padding: 15px 30px;
+        }
+
+        /* Hero section para renderizado temprano */
+        .hero-section {
+            min-height: 100vh;
+            padding: 120px 30px 60px;
+            position: relative;
+        }
+    </style>
+</head>
+<body>
+    <!-- Preloader Avanzado -->
+    <div class="preloader" id="preloader">
+        <div class="hacking-loader">
+            <div class="hacking-text">INICIANDO SISTEMA...</div>
+            <div class="progress-bar">
+                <div class="progress-fill" id="progressFill"></div>
+            </div>
+            <div class="hacking-text" id="statusText">0%</div>
+        </div>
+        
+        <!-- Backup loader -->
+        <div class="pixel-loader" id="pixelLoader">
+            <div class="pixel"></div>
+            <div class="pixel"></div>
+            <div class="pixel"></div>
+            <div class="pixel"></div>
+        </div>
+    </div>
+
+    <!-- Hack Scanlines -->
+    <div class="hack-scanlines"></div>
+    <div class="pixel-grid"></div>
+    
+    <!-- Terminal Effect -->
+    <div class="terminal-effect">
+        <div class="terminal-line"></div>
+    </div>
+
+    <!-- Navegación Mejorada -->
+    <nav class="hacker-nav">
+        <div class="nav-container">
+            <!-- Logo minimalista -->
+            <div class="nav-logo">
+                <div class="logo-pixel">LV</div>
+                <div class="logo-text">
+                    <span class="logo-name">LUIGI VIACABA</span>
+                    <span class="logo-tag">SOFTWARE_DEV</span>
+                </div>
+                <div class="status-indicator">
+                    <div class="status-dot"></div>
+                    <span class="status-text">ONLINE</span>
+                </div>
+            </div>
+
+            <!-- Menú principal -->
+            <div class="nav-menu">
+                <a href="#hero" class="nav-item active" data-nav="home">
+                    <span class="nav-icon">⏣</span>
+                    <span class="nav-label">INICIO</span>
+                    <span class="nav-pulse"></span>
+                </a>
+                <a href="#skills" class="nav-item" data-nav="skills">
+                    <span class="nav-icon">⏣</span>
+                    <span class="nav-label">SKILLS</span>
+                    <span class="nav-pulse"></span>
+                </a>
+                <a href="#experience" class="nav-item" data-nav="exp">
+                    <span class="nav-icon">⏣</span>
+                    <span class="nav-label">EXPERIENCIA</span>
+                    <span class="nav-pulse"></span>
+                </a>
+                <a href="#projects" class="nav-item" data-nav="projects">
+                    <span class="nav-icon">⏣</span>
+                    <span class="nav-label">PROYECTOS</span>
+                    <span class="nav-pulse"></span>
+                </a>
+                <a href="#certificates" class="nav-item" data-nav="certs">
+                    <span class="nav-icon">⏣</span>
+                    <span class="nav-label">CERTIFICADOS</span>
+                    <span class="nav-pulse"></span>
+                </a>
+                <a href="#contact" class="nav-item" data-nav="contact">
+                    <span class="nav-icon">⏣</span>
+                    <span class="nav-label">CONTACTO</span>
+                    <span class="nav-pulse"></span>
+                </a>
+            </div>
+
+            <!-- Menu móvil -->
+            <button class="nav-toggle" id="navToggle" aria-label="Toggle navigation">
+                <span class="toggle-line"></span>
+                <span class="toggle-line"></span>
+                <span class="toggle-line"></span>
+            </button>
+        </div>
+        
+        <!-- Progress bar -->
+        <div class="nav-progress">
+            <div class="progress-fill"></div>
+        </div>
+    </nav>
+
+    <!-- Sección HERO Mejorada -->
+    <section id="hero" class="hero-section">
+        <!-- Background Effects -->
+        <div class="hero-bg">
+            <div class="matrix-rain"></div>
+            <div class="binary-grid"></div>
+            <div class="glitch-overlay"></div>
+        </div>
+        
+        <div class="hero-container">
+            <!-- Columna izquierda: Información principal -->
+            <div class="hero-info">
+                
+                <!-- Títulos -->
+                <div class="hero-titles">
+                    <h1 class="hero-main-title">
+                        <span class="title-line">><span class="cursor-blink">_</span></span>
+                        <span class="title-text">PROGRAMADOR JUNIOR</span>
+                    </h1>
+                    <h2 class="hero-subtitle">
+                        <span class="subtitle-line">$ <span class="type-text">DESARROLLADOR DE SOFTWARE & AUTOMATIZACIÓN RPA</span></span>
+                    </h2>
+                </div>
+                
+                <!-- Stats en tiempo real -->
+                <div class="live-stats">
+                    <div class="stat">
+                        <div class="stat-number" data-count="15">0</div>
+                        <div class="stat-label">CERTIFICACIONES</div>
+                    </div>
+                    <div class="stat-divider">|</div>
+                    <div class="stat">
+                        <div class="stat-number" data-count="2">0</div>
+                        <div class="stat-label">AÑOS EXP</div>
+                    </div>
+                    <div class="stat-divider">|</div>
+                    <div class="stat">
+                        <div class="stat-number" data-count="10">0</div>
+                        <div class="stat-label">PROYECTOS</div>
+                    </div>
+                </div>
+                
+                <!-- CTA Buttons -->
+                <div class="hero-actions">
+                    <a href="#contact" class="btn-primary" data-action="contact">
+                        <span class="btn-text">CONTACTAR</span>
+                        <span class="btn-icon">⟶</span>
+                    </a>
+                    <a href="#projects" class="btn-secondary" data-action="projects">
+                        <span class="btn-text">VER PROYECTOS</span>
+                        <span class="btn-icon">⟶</span>
+                    </a>
+                </div>
+            </div>
+            
+            <!-- Columna derecha: Avatar y estado -->
+            <div class="hero-profile">
+                <!-- Avatar container -->
+                <div class="profile-container">
+                    <!-- Pixel frame -->
+                    <div class="pixel-frame">
+                        <div class="pixel-border"></div>
+                        <div class="pixel-corner tl"></div>
+                        <div class="pixel-corner tr"></div>
+                        <div class="pixel-corner bl"></div>
+                        <div class="pixel-corner br"></div>
+                        
+                        <!-- Avatar -->
+                        <div class="avatar-wrapper">
+                            <img src="assets/images/perfil.jpeg" 
+                                 alt="Luigi Viacaba"
+                                 class="avatar-img"
+                                 loading="eager"
+                                 onerror="this.src='https://api.dicebear.com/7.x/pixel-art/svg?seed=luigi&size=300'">
+                            <div class="avatar-overlay"></div>
+                            <div class="avatar-status">
+                                <div class="status-ring"></div>
+                                <div class="status-text">DISPO<span class="blink">NIBLE</span></div>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <!-- Profile info -->
+                    <div class="profile-info">
+                        <div class="info-row">
+                            <span class="info-label">NIVEL:</span>
+                            <span class="info-value highlight">JUNIOR_DEV</span>
+                        </div>
+                        <div class="info-row">
+                            <span class="info-label">UBICACIÓN:</span>
+                            <span class="info-value">LIMA, PERÚ</span>
+                        </div>
+                        <div class="info-row">
+                            <span class="info-label">FORMACIÓN:</span>
+                            <span class="info-value">SENATI</span>
+                        </div>
+                        <div class="info-row">
+                            <span class="info-label">STATUS:</span>
+                            <span class="info-value available">OPEN_TO_WORK</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Sección SKILLS Mejorada -->
+    <section id="skills" class="skills-section">
+        <div class="section-container">
+            <div class="section-header">
+                <div class="header-label">
+                    <span class="label-number">01</span>
+                    <span class="label-text">TECNOLOGÍAS</span>
+                </div>
+                <h2 class="section-title">STACK_TECNOLÓGICO</h2>
+                <p class="section-subtitle">Lenguajes, frameworks y herramientas que domino</p>
+            </div>
+            
+            <div class="skills-grid">
+                <!-- Lenguajes de Programación -->
+                <div class="skill-category">
+                    <div class="category-header">
+                        <h3><i class="fas fa-code"></i> LENGUAJES</h3>
+                        <span class="category-count">7</span>
+                    </div>
+                    <div class="skill-items">
+                        <div class="skill-item" data-skill="csharp">
+                            <div class="skill-icon">
+                                <img src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/csharp/csharp-original.svg" alt="C#">
+                            </div>
+                            <div class="skill-details">
+                                <h4>C#</h4>
+                                <div class="skill-bar">
+                                    <div class="bar-fill" style="width: 80%"></div>
+                                    <div class="bar-value">80%</div>
+                                </div>
+                                <p>.NET, ASP.NET, Aplicaciones Windows</p>
+                            </div>
+                        </div>
+                        <div class="skill-item" data-skill="python">
+                            <div class="skill-icon">
+                                <img src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/python/python-original.svg" alt="Python">
+                            </div>
+                            <div class="skill-details">
+                                <h4>Python</h4>
+                                <div class="skill-bar">
+                                    <div class="bar-fill" style="width: 90%"></div>
+                                    <div class="bar-value">90%</div>
+                                </div>
+                                <p>Automatización RPA, Data Science, Backend</p>
+                            </div>
+                        </div>
+                        <div class="skill-item" data-skill="CSS3">
+                            <div class="skill-icon">
+                                <img src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/css3/css3-original.svg" alt="CSS3">
+                            </div>
+                            <div class="skill-details">
+                                <h4>CSS3</h4>
+                                <div class="skill-bar">
+                                    <div class="bar-fill" style="width: 85%"></div>
+                                    <div class="bar-value">85%</div>
+                                </div>
+                                <p>Flexbox, Grid, Responsive</p>
+                            </div>
+                        </div>
+                        <div class="skill-item" data-skill="java">
+                            <div class="skill-icon">
+                                <img src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/java/java-original.svg" alt="Java">
+                            </div>
+                            <div class="skill-details">
+                                <h4>Java</h4>
+                                <div class="skill-bar">
+                                    <div class="bar-fill" style="width: 85%"></div>
+                                    <div class="bar-value">85%</div>
+                                </div>
+                                <p>Backend, Spring Boot, APIs</p>
+                            </div>
+                        </div>
+                        <div class="skill-item" data-skill="php">
+                            <div class="skill-icon">
+                                <img src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/php/php-plain.svg" alt="PHP">
+                            </div>
+                            <div class="skill-details">
+                                <h4>PHP</h4>
+                                <div class="skill-bar">
+                                    <div class="bar-fill" style="width: 75%"></div>
+                                    <div class="bar-value">75%</div>
+                                </div>
+                                <p>Laravel, WordPress, Desarrollo Web</p>
+                            </div>
+                        </div>
+                        <div class="skill-item" data-skill="HTML5">
+                            <div class="skill-icon">
+                                <img src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/html5/html5-original.svg" alt="HTML5">
+                            </div>
+                            <div class="skill-details">
+                                <h4>HTML5</h4>
+                                <div class="skill-bar">
+                                    <div class="bar-fill" style="width: 85%"></div>
+                                    <div class="bar-value">85%</div>
+                                </div>
+                                <p>Semántico, Formularios, Canvas</p>
+                            </div>
+                        </div>
+                        <div class="skill-item" data-skill="javascript">
+                            <div class="skill-icon">
+                                <img src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/javascript/javascript-original.svg" alt="JavaScript">
+                            </div>
+                            <div class="skill-details">
+                                <h4>JavaScript</h4>
+                                <div class="skill-bar">
+                                    <div class="bar-fill" style="width: 80%"></div>
+                                    <div class="bar-value">80%</div>
+                                </div>
+                                <p>React, Node.js, Frontend Moderno</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- Base de Datos -->
+                <div class="skill-category">
+                    <div class="category-header">
+                        <h3><i class="fas fa-database"></i> DATABASES</h3>
+                        <span class="category-count">3</span>
+                    </div>
+                    <div class="skill-items">
+                        <div class="skill-item" data-skill="mysql">
+                            <div class="skill-icon">
+                                <img src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/mysql/mysql-original.svg" alt="MySQL">
+                            </div>
+                            <div class="skill-details">
+                                <h4>MySQL</h4>
+                                <div class="skill-bar">
+                                    <div class="bar-fill" style="width: 85%"></div>
+                                    <div class="bar-value">85%</div>
+                                </div>
+                                <p>Bases de datos relacionales, Optimización</p>
+                            </div>
+                        </div>
+                        <div class="skill-item" data-skill="sqlserver">
+                            <div class="skill-icon">
+                                <img src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/microsoftsqlserver/microsoftsqlserver-plain.svg" alt="SQL Server">
+                            </div>
+                            <div class="skill-details">
+                                <h4>SQL Server</h4>
+                                <div class="skill-bar">
+                                    <div class="bar-fill" style="width: 88%"></div>
+                                    <div class="bar-value">88%</div>
+                                </div>
+                                <p>Bases de datos empresariales, T-SQL</p>
+                            </div>
+                        </div>
+                        <div class="skill-item" data-skill="oracledatabase">
+                            <div class="skill-icon">
+                                <img src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/oracle/oracle-original.svg" alt="ORACLE DATABASE">
+                            </div>
+                            <div class="skill-details">
+                                <h4>ORACLE DATABASE</h4>
+                                <div class="skill-bar">
+                                    <div class="bar-fill" style="width: 70%"></div>
+                                    <div class="bar-value">70%</div>
+                                </div>
+                                <p>PL/SQL, Administración</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- Herramientas -->
+                <div class="skill-category">
+                    <div class="category-header">
+                        <h3><i class="fas fa-tools"></i> HERRAMIENTAS</h3>
+                        <span class="category-count">7</span>
+                    </div>
+                    <div class="skill-items">
+                        <div class="skill-item" data-skill="git">
+                            <div class="skill-icon">
+                                <img src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/git/git-original.svg" alt="Git">
+                            </div>
+                            <div class="skill-details">
+                                <h4>Git</h4>
+                                <div class="skill-bar">
+                                    <div class="bar-fill" style="width: 90%"></div>
+                                    <div class="bar-value">90%</div>
+                                </div>
+                                <p>Control de versiones, GitHub, GitLab</p>
+                            </div>
+                        </div>
+                        <div class="skill-item" data-skill="Nodejs">
+                            <div class="skill-icon">
+                                <img src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/nodejs/nodejs-original.svg" alt="Nodejs">
+                            </div>
+                            <div class="skill-details">
+                                <h4>Nodejs</h4>
+                                <div class="skill-bar">
+                                    <div class="bar-fill" style="width: 70%"></div>
+                                    <div class="bar-value">70%</div>
+                                </div>
+                                <p>Express.js, APIs, NPM</p>
+                            </div>
+                        </div>
+                        <div class="skill-item" data-skill="React">
+                            <div class="skill-icon">
+                                <img src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/react/react-original.svg" alt="React">
+                            </div>
+                            <div class="skill-details">
+                                <h4>React</h4>
+                                <div class="skill-bar">
+                                    <div class="bar-fill" style="width: 65%"></div>
+                                    <div class="bar-value">65%</div>
+                                </div>
+                                <p>Hooks, JSX, Components</p>
+                            </div>
+                        </div>
+                        <div class="skill-item" data-skill="VisualStudio">
+                            <div class="skill-icon">
+                                <img src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/visualstudio/visualstudio-plain.svg" alt="Visual Studio">
+                            </div>
+                            <div class="skill-details">
+                                <h4>VisualStudio 2022</h4>
+                                <div class="skill-bar">
+                                    <div class="bar-fill" style="width: 85%"></div>
+                                    <div class="bar-value">85%</div>
+                                </div>
+                                <p>.NET, Debugging, Extensions</p>
+                            </div>
+                        </div>
+                        <div class="skill-item" data-skill="Swift">
+                            <div class="skill-icon">
+                                <img src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/swift/swift-original.svg" alt="Swift">
+                            </div>
+                            <div class="skill-details">
+                                <h4>Swift</h4>
+                                <div class="skill-bar">
+                                    <div class="bar-fill" style="width: 65%"></div>
+                                    <div class="bar-value">65%</div>
+                                </div>
+                                <p>iOS, SwiftUI, Xcode</p>
+                            </div>
+                        </div>
+                        <div class="skill-item" data-skill="VSCode">
+                            <div class="skill-icon">
+                                <img src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/vscode/vscode-original.svg" alt="VSCode">
+                            </div>
+                            <div class="skill-details">
+                                <h4>VSCode</h4>
+                                <div class="skill-bar">
+                                    <div class="bar-fill" style="width: 85%"></div>
+                                    <div class="bar-value">85%</div>
+                                </div>
+                                <p>Extensions, Git, Terminal</p>
+                            </div>
+                        </div>
+                        <div class="skill-item" data-skill="docker">
+                            <div class="skill-icon">
+                                <img src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/docker/docker-original.svg" alt="Docker">
+                            </div>
+                            <div class="skill-details">
+                                <h4>Docker</h4>
+                                <div class="skill-bar">
+                                    <div class="bar-fill" style="width: 70%"></div>
+                                    <div class="bar-value">70%</div>
+                                </div>
+                                <p>Contenedores, Docker Compose</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Sección EXPERIENCIA Mejorada -->
+    <section id="experience" class="experience-section">
+        <div class="section-container">
+            <div class="section-header">
+                <div class="header-label">
+                    <span class="label-number">02</span>
+                    <span class="label-text">EXPERIENCIA</span>
+                </div>
+                <h2 class="section-title">EXPERIENCIA LABORAL</h2>
+                <p class="section-subtitle">Mi trayectoria profesional y crecimiento</p>
+            </div>
+            
+            <div class="timeline">
+                <!-- Experiencia actual -->
+                <div class="timeline-item current">
+                    <div class="timeline-marker">
+                        <div class="marker-pulse"></div>
+                        <div class="marker-dot"></div>
+                    </div>
+                    <div class="timeline-content">
+                        <div class="timeline-header">
+                            <span class="timeline-date">JUN 2025 - ENE 2026</span>
+                            <span class="timeline-badge current">ACTUAL</span>
+                        </div>
+                        <h3 class="timeline-title">Prácticas Pre-Profesionales</h3>
+                        <h4 class="timeline-company">Programador Junior | VAFTEC PERÚ S.A.C.</h4>
+                        <div class="timeline-details">
+                            <p>Desarrollo de software empresarial con Java y C#</p>
+                            <p>Implementación de arquitecturas n-capas</p>
+                            <p>Optimización de bases de datos SQL Server</p>
+                            <p>Colaboración en proyectos tecnológicos reales</p>
+                        </div>
+                        <div class="timeline-tech">
+                            <span class="tech-tag">Java</span>
+                            <span class="tech-tag">C#</span>
+                            <span class="tech-tag">SQL Server</span>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- RPA Developer -->
+                <div class="timeline-item">
+                    <div class="timeline-marker">
+                        <div class="marker-dot"></div>
+                    </div>
+                    <div class="timeline-content">
+                        <div class="timeline-header">
+                            <span class="timeline-date">FEB 2025 - JUN 2025</span>
+                        </div>
+                        <h3 class="timeline-title">Practicante RPA Developer</h3>
+                        <h4 class="timeline-company">prácticas intensivas</h4>
+                        <div class="timeline-details">
+                            <p>Automatización de procesos con Python</p>
+                            <p>Desarrollo de bots para procesos empresariales</p>
+                            <p>Integración con sistemas ERP y CRM</p>
+                        </div>
+                        <div class="timeline-tech">
+                            <span class="tech-tag">Python</span>
+                            <span class="tech-tag">RPA</span>
+                            <span class="tech-tag">Automation</span>
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- Pagina Web -->
+                <div class="timeline-item">
+                    <div class="timeline-marker">
+                        <div class="marker-dot"></div>
+                    </div>
+                    <div class="timeline-content">
+                        <div class="timeline-header">
+                            <span class="timeline-date">MAR 2024 - DIC 2025</span>
+                        </div>
+                        <h3 class="timeline-title">Practicante Desarrollo Web</h3>
+                        <h4 class="timeline-company">prácticas de pagina web</h4>
+                        <div class="timeline-details">
+                            <p>Desarrollo frontend de interfaces de usuario responsivas</p>
+                            <p>Creación de componentes interactivos con JavaScript</p>
+                            <p>Implementación de diseños web modernos y optimizados</p>
+                            <p>Integración con APIs y servicios backend</p>
+                        </div>
+                        <div class="timeline-tech">
+                            <span class="tech-tag">HTML/CSS</span>
+                            <span class="tech-tag">JavaScript</span>
+                            <span class="tech-tag">React</span>
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- Logística -->
+                <div class="timeline-item">
+                    <div class="timeline-marker">
+                        <div class="marker-dot"></div>
+                    </div>
+                    <div class="timeline-content">
+                        <div class="timeline-header">
+                            <span class="timeline-date">JUN 2022 - JUL 2023</span>
+                        </div>
+                        <h3 class="timeline-title">Almacenista</h3>
+                        <h4 class="timeline-company">Experiencia logística</h4>
+                        <div class="timeline-details">
+                            <p>Gestión de inventarios y control de almacén</p>
+                            <p>Automatización de procesos con macros Excel</p>
+                            <p>Optimización de procedimientos logísticos</p>
+                        </div>
+                        <div class="timeline-tech">
+                            <span class="tech-tag">Excel</span>
+                            <span class="tech-tag">Sistemas</span>
+                            <span class="tech-tag">Logística</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Sección PROYECTOS Mejorada -->
+    <section id="projects" class="projects-section">
+        <div class="section-container">
+            <div class="section-header">
+                <div class="header-label">
+                    <span class="label-number">03</span>
+                    <span class="label-text">PROYECTOS</span>
+                </div>
+                <h2 class="section-title">PROYECTOS</h2>
+                <p class="section-subtitle">Soluciones tecnológicas desarrolladas</p>
+            </div>
+            
+            <div class="projects-grid">
+                <!-- Finux Academy -->
+                <div class="project-card featured">
+                    <div class="project-image">
+                        <img src="assets/images/proyectos/finux-academy.jpg" alt="Finux Academy" loading="lazy">
+                    </div>
+                    <div class="project-content">
+                        <h3 class="project-title">Finux Academy</h3>
+                        <p class="project-desc">Plataforma educativa moderna con sistema de cursos en línea y panel administrativo.</p>
+                        <div class="project-tech">
+                            <span>HTML5</span>
+                            <span>CSS3</span>
+                            <span>JavaScript</span>
+                            <span>PHP</span>
+                        </div>
+                        <div class="project-actions">
+                            <a href="https://finuxacademy.com/index.html" target="_blank" class="btn-small">
+                                <span>VER DEMO</span>
+                            </a>
+                            <a href="projects.html" class="btn-small outline">
+                                <span>MÁS INFO</span>
+                            </a>
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- Más proyectos -->
+                <div class="project-card">
+                    <div class="project-image">
+                        <img src="assets/images/proyectos/rpa.jpg" 
+                             alt="RPA System" loading="lazy">
+                    </div>
+                    <div class="project-content">
+                        <h3 class="project-title">Sistema RPA</h3>
+                        <p class="project-desc">Automatización de procesos empresariales con Python y herramientas RPA.</p>
+                        <div class="project-tech">
+                            <span>Python</span>
+                            <span>RPA</span>
+                            <span>Automation</span>
+                        </div>
+                        <div class="project-actions">
+                            <a href="projects.html" class="btn-small outline">
+                                <span>MÁS INFO</span>
+                            </a>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="project-card">
+                    <div class="project-image">
+                        <img src="assets/images/proyectos/novedisimo.jpeg" 
+                             alt="Inventory System" loading="lazy">
+                    </div>
+                    <div class="project-content">
+                        <h3 class="project-title">Sistema de Inventarios</h3>
+                        <p class="project-desc">Aplicación web para gestión de inventarios con control de stock en tiempo real.</p>
+                        <div class="project-tech">
+                            <span>Java</span>
+                            <span>Spring Boot</span>
+                            <span>MySQL</span>
+                        </div>
+                        <div class="project-actions">
+                            <a href="projects.html" class="btn-small outline">
+                                <span>MÁS INFO</span>
+                            </a>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="section-footer">
+                <a href="projects.html" class="btn-large">
+                    <span>VER TODOS LOS PROYECTOS</span>
+                    <span class="btn-arrow">⟶</span>
+                </a>
+            </div>
+        </div>
+    </section>
+
+    <!-- Sección CERTIFICADOS Mejorada -->
+    <section id="certificates" class="certificates-section">
+        <div class="section-container">
+            <div class="section-header">
+                <div class="header-label">
+                    <span class="label-number">04</span>
+                    <span class="label-text">CERTIFICADOS</span>
+                </div>
+                <h2 class="section-title">CERTIFICADOS</h2>
+                <p class="section-subtitle">Formación especializada obtenida</p>
+            </div>
+            
+            <div class="certificates-grid">
+                <!-- Java Fundamentals -->
+                <div class="certificate-card">
+                    <div class="certificate-image">
+                        <img src="assets/images/certificados/Java.png" alt="Java Fundamentals" loading="lazy">
+                    </div>
+                    <div class="certificate-content">
+                        <h3 class="certificate-title">Java Fundamentals</h3>
+                        <p class="certificate-desc">Fundamentos de programación en Java incluyendo POO, estructuras de datos y desarrollo de aplicaciones.</p>
+                        <div class="certificate-tech">
+                            <span>Java</span>
+                            <span>POO</span>
+                            <span>MySQL</span>
+                            <span>Spring Boot</span>
+                        </div>
+                        <div class="certificate-actions">
+                            <a href="certificates.html" class="btn-small outline">
+                                <span>MÁS INFO</span>
+                            </a>
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- PCAP: Python -->
+                <div class="certificate-card">
+                    <div class="certificate-image">
+                        <img src="assets/images/certificados/PCAP.png" alt="PCAP: Python" loading="lazy">
+                    </div>
+                    <div class="certificate-content">
+                        <h3 class="certificate-title">PCAP: Python</h3>
+                        <p class="certificate-desc">Certificación en programación esencial en Python incluyendo fundamentos y desarrollo de aplicaciones prácticas.</p>
+                        <div class="certificate-tech">
+                            <span>Python</span>
+                            <span>Cisco</span>
+                            <span>Programming</span>
+                        </div>
+                        <div class="certificate-actions">
+                            <a href="certificates.html" class="btn-small outline">
+                                <span>MÁS INFO</span>
+                            </a>
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- Cybersecurity -->
+                <div class="certificate-card">
+                    <div class="certificate-image">
+                        <img src="assets/images/certificados/Seguridad Cibernetica.png" alt="Cybersecurity" loading="lazy">
+                    </div>
+                    <div class="certificate-content">
+                        <h3 class="certificate-title">Cybersecurity</h3>
+                        <p class="certificate-desc">Fundamentos de ciberseguridad, protección contra ataques y seguridad en redes empresariales.</p>
+                        <div class="certificate-tech">
+                            <span>Security</span>
+                            <span>Networking</span>
+                            <span>Cisco</span>
+                        </div>
+                        <div class="certificate-actions">
+                            <a href="certificates.html" class="btn-small outline">
+                                <span>MÁS INFO</span>
+                            </a>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="section-footer">
+                <a href="certificates.html" class="btn-large">
+                    <span>VER TODOS LOS CERTIFICADOS</span>
+                    <span class="btn-arrow">⟶</span>
+                </a>
+            </div>
+        </div>
+    </section>
+
+    <!-- Sección CONTACTO Mejorada -->
+    <section id="contact" class="contact-section">
+        <div class="section-container">
+            <div class="section-header">
+                <div class="header-label">
+                    <span class="label-number">05</span>
+                    <span class="label-text">CONTACTO</span>
+                </div>
+                <h2 class="section-title">CONTACTAR</h2>
+                <p class="section-subtitle">¿Listo para trabajar juntos?</p>
+            </div>
+            
+            <div class="contact-wrapper">
+                <!-- Información de contacto -->
+                <div class="contact-info">
+                    <div class="contact-item">
+                        <div class="contact-icon">
+                            <i class="fas fa-envelope"></i>
+                        </div>
+                        <div class="contact-details">
+                            <h4>Email</h4>
+                            <a href="mailto:luigiviacaba84@gmail.com">luigiviacaba84@gmail.com</a>
+                        </div>
+                    </div>
+                    
+                    <div class="contact-item">
+                        <div class="contact-icon">
+                            <i class="fas fa-phone"></i>
+                        </div>
+                        <div class="contact-details">
+                            <h4>Teléfono</h4>
+                            <a href="tel:+51929976395">+51 929 976 395</a>
+                        </div>
+                    </div>
+                    
+                    <div class="contact-item">
+                        <div class="contact-icon">
+                            <i class="fab fa-linkedin"></i>
+                        </div>
+                        <div class="contact-details">
+                            <h4>LinkedIn</h4>
+                            <a href="https://linkedin.com/in/thefano-viacaba-46979315a" target="_blank">
+                                /thefano-viacaba-46979315a
+                            </a>
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- Formulario -->
+                <div class="contact-form">
+                    <form id="contactForm">
+                        <div class="form-group">
+                            <input type="text" id="name" placeholder="NOMBRE *" required>
+                        </div>
+                        <div class="form-group">
+                            <input type="email" id="email" placeholder="EMAIL *" required>
+                        </div>
+                        <div class="form-group">
+                            <input type="text" id="subject" placeholder="ASUNTO *" required>
+                        </div>
+                        <div class="form-group">
+                            <textarea id="message" placeholder="MENSAJE *" rows="5" required></textarea>
+                        </div>
+                        <button type="submit" class="btn-submit">
+                            <span>ENVIAR MENSAJE</span>
+                            <i class="fas fa-paper-plane"></i>
+                        </button>
+                    </form>
+                </div>
+            </div>
+            
+            <!-- Redes sociales -->
+            <div class="social-links">
+                <a href="mailto:luigiviacaba84@gmail.com" class="social-link">
+                    <i class="fas fa-envelope"></i>
+                </a>
+                <a href="https://wa.me/51929976395" target="_blank" class="social-link">
+                    <i class="fab fa-whatsapp"></i>
+                </a>
+                <a href="https://linkedin.com/in/thefano-viacaba-46979315a" target="_blank" class="social-link">
+                    <i class="fab fa-linkedin"></i>
+                </a>
+                <a href="https://github.com/Sthefano22" target="_blank" class="social-link">
+                    <i class="fab fa-github"></i>
+                </a>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer Mejorado -->
+    <footer class="hacker-footer">
+        <div class="footer-container">
+            <div class="footer-main">
+                <div class="footer-brand">
+                    <div class="footer-logo">LV</div>
+                    <div class="footer-info">
+                        <h3>LUIGI VIACABA</h3>
+                        <p>PROGRAMADOR JUNIOR</p>
+                        <p class="footer-tagline">Transformando código en soluciones</p>
+                    </div>
+                </div>
+                
+                <div class="footer-links">
+                    <div class="link-group">
+                        <h4>NAVEGACIÓN</h4>
+                        <a href="#hero">Inicio</a>
+                        <a href="#skills">Tecnologías</a>
+                        <a href="#experience">Experiencia</a>
+                        <a href="#projects">Proyectos</a>
+                    </div>
+                    <div class="link-group">
+                        <h4>ENLACES</h4>
+                        <a href="projects.html">Proyectos</a>
+                        <a href="certificates.html">Certificados</a>
+                        <a href="#contact">Contacto</a>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="footer-bottom">
+                <div class="footer-copyright">
+                    <p>© 2025 Luigi Viacaba. Todos los derechos reservados.</p>
+                </div>
+                
+                <div class="footer-actions">
+                    <button class="btn-theme" id="themeToggle">
+                        <i class="fas fa-moon"></i>
+                    </button>
+                    <button class="btn-scroll" id="scrollTop">
+                        <i class="fas fa-arrow-up"></i>
+                    </button>
+                </div>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Modal para ver certificados -->
+    <div class="certificate-modal" id="certificateModal">
+        <div class="modal-content">
+            <button class="close-modal">&times;</button>
+            <img src="" alt="Certificado" id="modalImage">
+        </div>
+    </div>
+
+    <!-- Scripts -->
+    <script src="script.js" defer></script>
+    
+    <script>
+        // Fallback básico si JS no carga
+        window.addEventListener('load', function() {
+            setTimeout(function() {
+                const preloader = document.getElementById('preloader');
+                if (preloader && preloader.style.display !== 'none') {
+                    preloader.style.opacity = '0';
+                    setTimeout(function() {
+                        preloader.style.display = 'none';
+                    }, 500);
+                }
+            }, 1000);
+        });
+    </script>
+</body>
+</html>

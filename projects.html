@@ -1,0 +1,759 @@
+<!DOCTYPE html>
+<html lang="es" class="hacker-theme">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=5.0">
+    <title>🚀 Proyectos | Luigi Viacaba</title>
+    
+    <meta name="description" content="Portafolio completo de proyectos desarrollados por Luigi Viacaba">
+    <meta name="keywords" content="Proyectos, Desarrollo Software, Java, Python, PHP, RPA">
+    
+    <!-- Fuentes y CSS -->
+    <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@300;400;500;600;700;800&family=Inter:wght@300;400;500;600;700;800&family=Orbitron:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="stylesheet" href="style.css">
+    
+    <style>
+        /* Estilos específicos para projects.html */
+        .projects-page {
+            padding-top: 100px;
+            min-height: 100vh;
+        }
+        
+        .projects-filters {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 10px;
+            margin: 30px 0 40px;
+            justify-content: center;
+            padding: 0 10px;
+        }
+        
+        .filter-btn {
+            padding: 10px 20px;
+            background: rgba(0, 255, 157, 0.1);
+            border: 1px solid var(--border);
+            border-radius: var(--radius-sm);
+            color: var(--text-secondary);
+            font-family: var(--font-mono);
+            font-size: 0.85rem;
+            cursor: pointer;
+            transition: var(--transition-normal);
+            white-space: nowrap;
+            min-height: 40px;
+        }
+        
+        .filter-btn:hover,
+        .filter-btn.active {
+            background: rgba(0, 255, 157, 0.2);
+            color: var(--primary);
+            border-color: var(--primary);
+            transform: translateY(-2px);
+        }
+        
+        @media (max-width: 480px) {
+            .projects-filters {
+                gap: 8px;
+            }
+            
+            .filter-btn {
+                padding: 8px 15px;
+                font-size: 0.8rem;
+                flex: 1;
+                min-width: 120px;
+                text-align: center;
+            }
+        }
+        
+        .project-modal {
+            display: none;
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(0, 0, 0, 0.95);
+            z-index: 10000;
+            padding: 20px;
+            overflow-y: auto;
+            backdrop-filter: blur(20px);
+        }
+        
+        .project-modal.active {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            animation: modalFadeIn 0.3s ease;
+        }
+        
+        .modal-content {
+            max-width: 90%;
+            max-height: 90vh;
+            background: var(--bg-card);
+            border: 2px solid var(--primary);
+            border-radius: var(--radius-lg);
+            overflow: hidden;
+            animation: modalSlideIn 0.5s ease;
+            width: 100%;
+        }
+        
+        @media (min-width: 768px) {
+            .modal-content {
+                max-width: 800px;
+            }
+        }
+        
+        @keyframes modalFadeIn {
+            from { opacity: 0; }
+            to { opacity: 1; }
+        }
+        
+        @keyframes modalSlideIn {
+            from { transform: translateY(-50px); opacity: 0; }
+            to { transform: translateY(0); opacity: 1; }
+        }
+        
+        .back-button {
+            display: inline-flex;
+            align-items: center;
+            gap: 10px;
+            padding: 10px 20px;
+            background: rgba(0, 255, 157, 0.1);
+            border: 1px solid var(--border);
+            border-radius: var(--radius-sm);
+            color: var(--primary);
+            text-decoration: none;
+            font-family: var(--font-mono);
+            font-size: 0.9rem;
+            transition: var(--transition-normal);
+            min-height: 44px;
+            margin-left: auto;
+        }
+        
+        .back-button:hover {
+            background: rgba(0, 255, 157, 0.2);
+            transform: translateX(-5px);
+        }
+        
+        @media (max-width: 768px) {
+            .back-button {
+                padding: 8px 15px;
+                font-size: 0.85rem;
+                position: absolute;
+                top: 80px;
+                right: 20px;
+            }
+        }
+        
+        /* Estilos para el modal */
+        .modal-header {
+            padding: 25px 30px 20px;
+            border-bottom: 1px solid var(--border);
+            background: rgba(0, 0, 0, 0.3);
+        }
+        
+        .modal-body {
+            padding: 25px 30px;
+            overflow-y: auto;
+            max-height: 60vh;
+        }
+        
+        .modal-footer {
+            padding: 20px 30px;
+            border-top: 1px solid var(--border);
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 15px;
+            background: rgba(0, 0, 0, 0.2);
+        }
+        
+        @media (max-width: 768px) {
+            .modal-header,
+            .modal-body,
+            .modal-footer {
+                padding: 20px;
+            }
+            
+            .modal-body {
+                max-height: 50vh;
+            }
+        }
+        
+        .close-modal {
+            position: absolute;
+            top: 15px;
+            right: 15px;
+            background: var(--danger);
+            color: white;
+            border: none;
+            width: 35px;
+            height: 35px;
+            border-radius: 50%;
+            cursor: pointer;
+            font-size: 1.2rem;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            z-index: 10001;
+            transition: var(--transition-normal);
+        }
+        
+        .close-modal:hover {
+            background: #ff2e43;
+            transform: rotate(90deg);
+        }
+        
+        .project-detail-image {
+            width: 100%;
+            height: 250px;
+            object-fit: cover;
+            border-radius: var(--radius-md);
+            margin-bottom: 20px;
+            border: 2px solid var(--accent);
+        }
+        
+        @media (min-width: 768px) {
+            .project-detail-image {
+                height: 300px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Navigation -->
+    <nav class="hacker-nav">
+        <div class="nav-container">
+            <div class="nav-logo">
+                <div class="logo-pixel">P</div>
+                <div class="logo-text">
+                    <span class="logo-name">PROYECTOS</span>
+                    <span class="logo-tag">_GALERÍA</span>
+                </div>
+            </div>
+            
+            <a href="index.html" class="back-button">
+                <i class="fas fa-arrow-left"></i>
+                <span class="back-text">VOLVER</span>
+            </a>
+            
+            <button class="nav-toggle" id="navToggle" aria-label="Toggle navigation">
+                <span class="toggle-line"></span>
+                <span class="toggle-line"></span>
+                <span class="toggle-line"></span>
+            </button>
+        </div>
+    </nav>
+
+    <!-- Main Content -->
+    <main class="projects-page">
+        <section class="hero-section" style="min-height: auto; padding: 40px 20px;">
+            <div class="section-container">
+                <div class="section-header">
+                    <div class="header-label">
+                        <span class="label-number">ALL</span>
+                        <span class="label-text">PROYECTOS</span>
+                    </div>
+                    <h2 class="section-title">GALERÍA_COMPLETA</h2>
+                    <p class="section-subtitle">Todos mis proyectos de desarrollo de software</p>
+                </div>
+                
+                <!-- Filtros -->
+                <div class="projects-filters">
+                    <button class="filter-btn active" data-filter="all">TODOS</button>
+                    <button class="filter-btn" data-filter="web">WEB</button>
+                    <button class="filter-btn" data-filter="java">JAVA</button>
+                    <button class="filter-btn" data-filter="python">PYTHON</button>
+                    <button class="filter-btn" data-filter="automation">AUTOMATIZACIÓN</button>
+                    <button class="filter-btn" data-filter="database">DATABASE</button>
+                </div>
+                
+                <!-- Projects Grid -->
+                <div class="projects-grid" id="projectsGrid">
+                    <!-- Los proyectos se cargan dinámicamente -->
+                </div>
+                
+                <!-- Loading indicator -->
+                <div id="loadingIndicator" style="text-align: center; padding: 40px; color: var(--text-secondary);">
+                    <i class="fas fa-spinner fa-spin fa-2x" style="margin-bottom: 15px;"></i>
+                    <p>Cargando proyectos...</p>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <!-- Modal -->
+    <div class="project-modal" id="projectModal">
+        <div class="modal-content" id="modalContent">
+            <!-- Contenido dinámico -->
+        </div>
+    </div>
+
+    <!-- Footer -->
+    <footer class="hacker-footer">
+        <div class="footer-container">
+            <div class="footer-bottom">
+                <div class="footer-copyright">
+                    <p>© 2025 Luigi Viacaba • Portafolio de Proyectos</p>
+                </div>
+                <div class="footer-actions">
+                    <button class="btn-scroll" id="scrollTop">
+                        <i class="fas fa-arrow-up"></i>
+                    </button>
+                </div>
+            </div>
+        </div>
+    </footer>
+
+    <script>
+        // Datos de proyectos
+        const projectsData = [
+            {
+                id: 1,
+                title: "Finux Academy",
+                category: ["web", "php"],
+                description: "Plataforma educativa moderna con sistema de cursos en línea, panel administrativo y seguimiento de estudiantes. Desarrollada con tecnologías web modernas y enfoque en experiencia de usuario.",
+                technologies: ["HTML5", "CSS3", "JavaScript", "PHP", "MySQL"],
+                features: [
+                    "Sistema de cursos en línea con lecciones interactivas",
+                    "Panel administrativo completo para gestión de contenido",
+                    "Gestión de usuarios y roles (estudiante, instructor, admin)",
+                    "Seguimiento de progreso y certificados automáticos",
+                    "Sistema de pagos integrado y suscripciones"
+                ],
+                demoUrl: "https://finuxacademy.com/index.html",
+                githubUrl: "#",
+                image: "assets/images/proyectos/finux-academy.jpg",
+                status: "completado",
+                year: "2024"
+            },
+            {
+                id: 2,
+                title: "Sistema de Automatización RPA",
+                category: ["automation", "python"],
+                description: "Sistema de bots de automatización para procesos empresariales repetitivos, reduciendo tiempos manuales en un 70%. Implementado con Python y bibliotecas de automatización.",
+                technologies: ["Python", "Selenium", "Automation", "RPA", "Pandas"],
+                features: [
+                    "Automatización de procesos manuales repetitivos",
+                    "Integración con sistemas ERP y CRM empresariales",
+                    "Generación de reportes automáticos en Excel/PDF",
+                    "Escalabilidad horizontal para múltiples procesos",
+                    "Monitoreo en tiempo real y logging detallado"
+                ],
+                demoUrl: "#",
+                githubUrl: "https://github.com/Sthefano22/cisco.git",
+                image: "assets/images/proyectos/rpa.jpg",
+                status: "completado",
+                year: "2024"
+            },
+            {
+                id: 3,
+                title: "Sistema de Gestión de Inventarios",
+                category: ["web", "java", "database"],
+                description: "Aplicación web completa para gestión de inventarios con control de stock en tiempo real, sistema de pedidos y reportes automáticos. Arquitectura moderna con Spring Boot y React.",
+                technologies: ["Java", "Spring Boot", "React", "MySQL", "REST API"],
+                features: [
+                    "Control de stock en tiempo real con alertas automáticas",
+                    "Sistema de pedidos integrado con proveedores",
+                    "Reportes automáticos en formatos PDF/Excel",
+                    "Gestión de múltiples almacenes y ubicaciones",
+                    "Dashboard analítico con gráficos interactivos"
+                ],
+                demoUrl: "#",
+                githubUrl: "https://github.com/VaftecPeru/novedisimos_front.git",
+                image: "assets/images/proyectos/novedisimo.jpeg",
+                status: "completado",
+                year: "2023"
+            },
+            {
+                id: 4,
+                title: "Dashboard Analítico",
+                category: ["web", "javascript"],
+                description: "Panel de control con gráficos interactivos y análisis de datos en tiempo real para toma de decisiones empresariales. Desarrollado con JavaScript moderno y bibliotecas de visualización.",
+                technologies: ["JavaScript", "Chart.js", "API REST", "Node.js", "Express"],
+                features: [
+                    "Gráficos interactivos en tiempo real con actualización automática",
+                    "Integración con múltiples fuentes de datos externas",
+                    "Exportación de reportes en diferentes formatos",
+                    "Personalización completa de dashboards",
+                    "Sistema de alertas inteligentes basadas en umbrales"
+                ],
+                demoUrl: "#",
+                githubUrl: "https://github.com/Sthefano22/zetup-academy.git",
+                image: "assets/images/proyectos/zetup-digital.jpg",
+                status: "completado",
+                year: "2023"
+            }
+        ];
+
+        // Inicializar
+        document.addEventListener('DOMContentLoaded', () => {
+            renderProjects();
+            setupFilters();
+            setupModals();
+            setupNavigation();
+            setupScrollTop();
+            hideLoading();
+        });
+
+        // Renderizar proyectos
+        function renderProjects(filter = 'all') {
+            const grid = document.getElementById('projectsGrid');
+            const loadingIndicator = document.getElementById('loadingIndicator');
+            
+            if (!grid) return;
+
+            // Mostrar loading
+            if (loadingIndicator) {
+                loadingIndicator.style.display = 'block';
+            }
+            
+            // Filtrar proyectos
+            const filteredProjects = filter === 'all' 
+                ? projectsData 
+                : projectsData.filter(project => project.category.includes(filter));
+
+            // Simular delay para mostrar loading
+            setTimeout(() => {
+                grid.innerHTML = filteredProjects.map(project => `
+                    <div class="project-card" data-id="${project.id}" data-categories="${project.category.join(',')}">
+                        ${project.status === 'en desarrollo' ? '<div class="project-badge">EN DESARROLLO</div>' : ''}
+                        <div class="project-image">
+                            <img src="${project.image}" alt="${project.title}" loading="lazy" 
+                                 onerror="this.src='https://images.unsplash.com/photo-1555066931-4365d14bab8c?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&q=80'">
+                        </div>
+                        <div class="project-content">
+                            <div style="display: flex; justify-content: space-between; align-items: flex-start; margin-bottom: 10px;">
+                                <h3 class="project-title">${project.title}</h3>
+                                <span style="font-family: var(--font-mono); font-size: 0.8rem; color: var(--accent);">
+                                    ${project.year}
+                                </span>
+                            </div>
+                            <p class="project-desc">${project.description.substring(0, 120)}...</p>
+                            <div class="project-tech">
+                                ${project.technologies.slice(0, 4).map(tech => `<span>${tech}</span>`).join('')}
+                                ${project.technologies.length > 4 ? '<span>+ más</span>' : ''}
+                            </div>
+                            <div class="project-actions">
+                                <button class="btn-small view-details" data-id="${project.id}">
+                                    <i class="fas fa-eye"></i>
+                                    <span>VER DETALLES</span>
+                                </button>
+                                ${project.demoUrl && project.demoUrl !== '#' ? `
+                                    <a href="${project.demoUrl}" target="_blank" class="btn-small outline">
+                                        <i class="fas fa-external-link-alt"></i>
+                                        <span>VER DEMO</span>
+                                    </a>
+                                ` : ''}
+                            </div>
+                        </div>
+                    </div>
+                `).join('');
+
+                // Ocultar loading
+                if (loadingIndicator) {
+                    loadingIndicator.style.display = 'none';
+                }
+
+                // Re-attach event listeners
+                document.querySelectorAll('.view-details').forEach(btn => {
+                    btn.addEventListener('click', () => showProjectDetails(btn.dataset.id));
+                });
+
+                // Animar entrada de tarjetas
+                animateCards();
+            }, 300);
+        }
+
+        // Animar entrada de tarjetas
+        function animateCards() {
+            const cards = document.querySelectorAll('.project-card');
+            cards.forEach((card, index) => {
+                card.style.opacity = '0';
+                card.style.transform = 'translateY(20px)';
+                
+                setTimeout(() => {
+                    card.style.transition = 'opacity 0.5s ease, transform 0.5s ease';
+                    card.style.opacity = '1';
+                    card.style.transform = 'translateY(0)';
+                }, 100 * index);
+            });
+        }
+
+        // Configurar filtros
+        function setupFilters() {
+            const filterBtns = document.querySelectorAll('.filter-btn');
+            
+            filterBtns.forEach(btn => {
+                btn.addEventListener('click', () => {
+                    // Remover activo de todos
+                    filterBtns.forEach(b => b.classList.remove('active'));
+                    
+                    // Agregar activo al clickeado
+                    btn.classList.add('active');
+                    
+                    // Filtrar proyectos
+                    renderProjects(btn.dataset.filter);
+                });
+            });
+        }
+
+        // Configurar modales
+        function setupModals() {
+            const modal = document.getElementById('projectModal');
+            
+            if (!modal) return;
+            
+            // Cerrar modal al hacer click fuera
+            modal.addEventListener('click', (e) => {
+                if (e.target === modal) {
+                    closeModal();
+                }
+            });
+            
+            // Cerrar con Escape
+            document.addEventListener('keydown', (e) => {
+                if (e.key === 'Escape' && modal.classList.contains('active')) {
+                    closeModal();
+                }
+            });
+        }
+
+        // Mostrar detalles del proyecto
+        function showProjectDetails(projectId) {
+            const project = projectsData.find(p => p.id == projectId);
+            if (!project) return;
+            
+            const modal = document.getElementById('projectModal');
+            const modalContent = document.getElementById('modalContent');
+            
+            if (!modal || !modalContent) return;
+            
+            modalContent.innerHTML = `
+                <button class="close-modal">&times;</button>
+                <div class="modal-header">
+                    <div style="display: flex; align-items: flex-start; gap: 15px; margin-bottom: 15px; flex-wrap: wrap;">
+                        <div style="flex: 1; min-width: 200px;">
+                            <h2 style="color: var(--primary); margin-bottom: 5px; font-size: 1.5rem;">${project.title}</h2>
+                            <div style="display: flex; align-items: center; gap: 10px; flex-wrap: wrap;">
+                                <span style="padding: 4px 10px; background: rgba(0, 255, 157, 0.1); 
+                                    border: 1px solid var(--primary); border-radius: 4px; 
+                                    font-family: var(--font-mono); font-size: 0.8rem; color: var(--primary);">
+                                    ${project.year}
+                                </span>
+                                ${project.category.map(cat => `
+                                    <span style="padding: 4px 10px; background: rgba(138, 43, 226, 0.1); 
+                                        border: 1px solid var(--secondary); border-radius: 4px; 
+                                        font-family: var(--font-mono); font-size: 0.8rem; color: var(--secondary);">
+                                        ${cat.toUpperCase()}
+                                    </span>
+                                `).join('')}
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="modal-body">
+                    <img src="${project.image}" alt="${project.title}" 
+                         class="project-detail-image"
+                         onerror="this.src='https://images.unsplash.com/photo-1555066931-4365d14bab8c?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&q=80'">
+                    
+                    <h3 style="color: var(--text-primary); margin-bottom: 15px; font-size: 1.2rem; border-bottom: 2px solid var(--primary); padding-bottom: 8px;">📋 Descripción</h3>
+                    <p style="color: var(--text-secondary); line-height: 1.7; margin-bottom: 25px; font-size: 0.95rem;">${project.description}</p>
+                    
+                    <h3 style="color: var(--text-primary); margin-bottom: 15px; font-size: 1.2rem; border-bottom: 2px solid var(--primary); padding-bottom: 8px;">🛠️ Tecnologías Utilizadas</h3>
+                    <div style="display: flex; gap: 10px; flex-wrap: wrap; margin-bottom: 25px;">
+                        ${project.technologies.map(tech => `
+                            <span style="padding: 8px 16px; background: rgba(0, 255, 157, 0.1); 
+                                border: 1px solid var(--border); border-radius: 6px; 
+                                font-family: var(--font-mono); font-size: 0.85rem; color: var(--primary);">
+                                ${tech}
+                            </span>
+                        `).join('')}
+                    </div>
+                    
+                    <h3 style="color: var(--text-primary); margin-bottom: 15px; font-size: 1.2rem; border-bottom: 2px solid var(--primary); padding-bottom: 8px;">✨ Características Principales</h3>
+                    <ul style="color: var(--text-secondary); line-height: 1.7; padding-left: 20px; margin-bottom: 25px;">
+                        ${project.features.map(feature => `
+                            <li style="margin-bottom: 8px; position: relative; padding-left: 10px;">
+                                <span style="position: absolute; left: -15px; color: var(--primary);">▸</span>
+                                ${feature}
+                            </li>
+                        `).join('')}
+                    </ul>
+                    
+                    <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(150px, 1fr)); gap: 15px; margin-top: 25px;">
+                        <div style="background: rgba(0, 0, 0, 0.3); padding: 15px; border-radius: 8px; border: 1px solid var(--border); text-align: center;">
+                            <div style="color: var(--text-secondary); margin-bottom: 5px; font-size: 0.9rem;">ESTADO</div>
+                            <div style="color: var(--primary); font-size: 1rem; font-weight: 600; text-transform: uppercase;">
+                                ${project.status === 'completado' ? '✅ COMPLETADO' : '🚧 EN DESARROLLO'}
+                            </div>
+                        </div>
+                        
+                        <div style="background: rgba(0, 0, 0, 0.3); padding: 15px; border-radius: 8px; border: 1px solid var(--border); text-align: center;">
+                            <div style="color: var(--text-secondary); margin-bottom: 5px; font-size: 0.9rem;">AÑO</div>
+                            <div style="color: var(--accent); font-size: 1rem; font-weight: 600;">${project.year}</div>
+                        </div>
+                        
+                        <div style="background: rgba(0, 0, 0, 0.3); padding: 15px; border-radius: 8px; border: 1px solid var(--border); text-align: center;">
+                            <div style="color: var(--text-secondary); margin-bottom: 5px; font-size: 0.9rem;">CATEGORÍAS</div>
+                            <div style="color: var(--text-primary); font-size: 0.9rem; font-weight: 600;">
+                                ${project.category.length}
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="modal-footer">
+                    <div style="display: flex; gap: 10px; flex-wrap: wrap;">
+                        ${project.demoUrl && project.demoUrl !== '#' ? `
+                            <a href="${project.demoUrl}" target="_blank" class="btn-small">
+                                <i class="fas fa-external-link-alt"></i>
+                                <span>VER DEMO</span>
+                            </a>
+                        ` : ''}
+                        ${project.githubUrl && project.githubUrl !== '#' ? `
+                            <a href="${project.githubUrl}" target="_blank" class="btn-small outline">
+                                <i class="fab fa-github"></i>
+                                <span>CÓDIGO FUENTE</span>
+                            </a>
+                        ` : ''}
+                    </div>
+                    
+                    <button class="btn-small outline back-to-grid">
+                        <i class="fas fa-arrow-left"></i>
+                        <span>VOLVER A PROYECTOS</span>
+                    </button>
+                </div>`;
+            
+            // Abrir modal
+            modal.classList.add('active');
+            document.body.style.overflow = 'hidden';
+            
+            // Configurar botón cerrar
+            modalContent.querySelector('.close-modal').addEventListener('click', closeModal);
+            
+            // Configurar botón volver
+            modalContent.querySelector('.back-to-grid').addEventListener('click', closeModal);
+        }
+
+        function closeModal() {
+            const modal = document.getElementById('projectModal');
+            if (modal) {
+                modal.classList.remove('active');
+                document.body.style.overflow = 'auto';
+            }
+        }
+
+        // Configurar navegación móvil
+        function setupNavigation() {
+            const navToggle = document.getElementById('navToggle');
+            const navMenu = document.querySelector('.nav-menu');
+            
+            if (navToggle && navMenu) {
+                navToggle.addEventListener('click', (e) => {
+                    e.stopPropagation();
+                    navMenu.classList.toggle('active');
+                    navToggle.classList.toggle('active');
+                });
+                
+                // Cerrar menú al hacer click fuera
+                document.addEventListener('click', (e) => {
+                    if (!e.target.closest('.hacker-nav') && navMenu.classList.contains('active')) {
+                        navMenu.classList.remove('active');
+                        navToggle.classList.remove('active');
+                    }
+                });
+                
+                // Cerrar menú al hacer click en un enlace
+                navMenu.querySelectorAll('a').forEach(link => {
+                    link.addEventListener('click', () => {
+                        navMenu.classList.remove('active');
+                        navToggle.classList.remove('active');
+                    });
+                });
+            }
+        }
+
+        // Configurar scroll to top
+        function setupScrollTop() {
+            const scrollTop = document.getElementById('scrollTop');
+            if (scrollTop) {
+                scrollTop.addEventListener('click', () => {
+                    window.scrollTo({ top: 0, behavior: 'smooth' });
+                });
+                
+                window.addEventListener('scroll', () => {
+                    if (window.scrollY > 500) {
+                        scrollTop.style.opacity = '1';
+                        scrollTop.style.visibility = 'visible';
+                    } else {
+                        scrollTop.style.opacity = '0';
+                        scrollTop.style.visibility = 'hidden';
+                    }
+                });
+            }
+        }
+
+        function hideLoading() {
+            const loadingIndicator = document.getElementById('loadingIndicator');
+            if (loadingIndicator) {
+                setTimeout(() => {
+                    loadingIndicator.style.display = 'none';
+                }, 500);
+            }
+        }
+
+        // Agregar animación CSS dinámica
+        const style = document.createElement('style');
+        style.textContent = `
+            #loadingIndicator {
+                transition: opacity 0.3s ease;
+            }
+            
+            .project-card {
+                opacity: 0;
+                transform: translateY(20px);
+            }
+            
+            @keyframes cardIn {
+                to {
+                    opacity: 1;
+                    transform: translateY(0);
+                }
+            }
+            
+            @media (max-width: 767px) {
+                .modal-content {
+                    max-height: 85vh;
+                }
+                
+                .back-button .back-text {
+                    display: none;
+                }
+                
+                .back-button {
+                    padding: 10px;
+                    min-width: 44px;
+                }
+            }
+            
+            @media (max-width: 480px) {
+                .projects-filters {
+                    justify-content: space-between;
+                }
+                
+                .filter-btn {
+                    flex: 0 0 calc(50% - 5px);
+                }
+                
+                .modal-content {
+                    max-height: 90vh;
+                }
+            }
+        `;
+        document.head.appendChild(style);
+    </script>
+</body>
+</html>
